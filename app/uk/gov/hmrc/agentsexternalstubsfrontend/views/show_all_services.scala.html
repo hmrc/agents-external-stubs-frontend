@@ -46,11 +46,11 @@
             </tr>
         </thead>
         <tbody class="govuk-table__body">
-        @for((service,si) <- services.services.sortBy(_.name).zipWithIndex){
+        @for((service,si) <- services.services.sortBy(_.serviceName).zipWithIndex){
             <tr class="govuk-table__row">
                 <td class="govuk-table__cell govuk-!-padding-top-6" colspan="4">
-                    <a name="@service.name"> </a>
-                    <h2>@{si+1}. @service.name</h2>
+                    <a name="@service.serviceName"> </a>
+                    <h2>@{si+1}. @service.serviceName</h2>
                     <p class="govuk-hint">
                         <span style="color:black;">@service.description</span>
 
@@ -58,12 +58,9 @@
                         @for(affinityGroup <- service.affinityGroups){
                             <span class="badge badge-@{affinityGroup.toLowerCase}">@affinityGroup</span>
                         }
-                        @if(service.flags.uniqueIdentifiers){<span class="badge badge-gray">UniqueIdentifiers</span>}
-                        @if(service.flags.multipleEnrolment){<span class="badge badge-gray">MultipleEnrolment</span>}
-                        @if(service.flags.autoEnrolment){<span class="badge badge-gray">AutoEnrolment</span>}
-                        @if(service.flags.autoActivation){<span class="badge badge-gray">AutoActivation</span>}
-                        @if(service.flags.agentExclusive){<span class="badge badge-gray">AgentExclusive</span>}
-                        @if(service.flags.agentExcludesPrincipal){<span class="badge badge-gray">AgentExcludesPrincipal</span>}
+                        @if(service.enrolmentFlags.serviceAllowsMultipleEnrolment){<span class="badge badge-gray">MultipleEnrolment</span>}
+                        @if(service.enrolmentFlags.autoEnrolment){<span class="badge badge-gray">AutoEnrolment</span>}
+                        @if(service.enrolmentFlags.autoActivation){<span class="badge badge-gray">AutoActivation</span>}
                     </span>
                     </p>
                 </td>
@@ -86,11 +83,11 @@
                     </td>
                 </tr>
             }
-            @for((verifier,ii) <- service.knownFacts.zipWithIndex){
+            @for((verifier,ii) <- service.verifiers.zipWithIndex){
                 <tr class="govuk-table__row">
                     @if(ii==0){
-                        <td class="govuk-table__cell" rowspan="@{service.knownFacts.size}">
-                            <div class="govuk-hint" style="font-size:0.8em;">Verifier@if(service.knownFacts.size>1){<span>s</span>}else{}</div>
+                        <td class="govuk-table__cell" rowspan="@{service.verifiers.size}">
+                            <div class="govuk-hint" style="font-size:0.8em;">Verifier@if(service.verifiers.size>1){<span>s</span>}else{}</div>
                         </td>
                     }
                     <td class="govuk-table__cell">
