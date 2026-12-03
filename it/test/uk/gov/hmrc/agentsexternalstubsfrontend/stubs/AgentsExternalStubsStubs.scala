@@ -428,7 +428,7 @@ trait AgentsExternalStubsStubs extends ValidStubResponses {
           Seq.empty,
           Seq.empty,
           Seq.empty,
-          Flags(true, false, false, false, true, true)
+          Flags(false, true, true)
         )
       )
     )

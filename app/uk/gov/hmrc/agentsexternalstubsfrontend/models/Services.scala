@@ -18,30 +18,27 @@ package uk.gov.hmrc.agentsexternalstubsfrontend.models
 import play.api.libs.json.{Format, Json}
 
 case class Service(
-  name: String,
+  serviceName: String,
   description: String,
   affinityGroups: Seq[String],
   identifiers: Seq[Service.Identifier],
-  knownFacts: Seq[Service.KnownFact],
-  flags: Service.Flags
+  verifiers: Seq[Service.Verifier],
+  enrolmentFlags: Service.Flags
 ) {
 
   def getIdentifier(name: String): Option[Service.Identifier] = identifiers.find(_.name.toUpperCase == name.toUpperCase)
 
-  def getKnownFact(name: String): Option[Service.KnownFact] = knownFacts.find(_.name.toUpperCase == name.toUpperCase)
+  def getVerifier(name: String): Option[Service.Verifier] = verifiers.find(_.name.toUpperCase == name.toUpperCase)
 }
 
 object Service {
 
   case class Identifier(name: String, description: String, regex: String)
 
-  case class KnownFact(name: String, description: String, regex: String)
+  case class Verifier(name: String, description: String, regex: String)
 
   case class Flags(
-    uniqueIdentifiers: Boolean,
-    agentExclusive: Boolean,
-    agentExcludesPrincipal: Boolean,
-    multipleEnrolment: Boolean,
+    serviceAllowsMultipleEnrolment: Boolean,
     autoEnrolment: Boolean,
     autoActivation: Boolean
   )
@@ -49,9 +46,9 @@ object Service {
 
 case class Services(services: Seq[Service]) {
 
-  def getService(name: String): Option[Service] = services.find(_.name == name)
+  def getService(name: String): Option[Service] = services.find(_.serviceName == name)
 
-  def options: Seq[(String, String)] = services.map(s => (s.name, s.affinityGroups.mkString(" "))).sortBy(_._1)
+  def options: Seq[(String, String)] = services.map(s => (s.serviceName, s.affinityGroups.mkString(" "))).sortBy(_._1)
 
   def servicesFor(affinityGroup: String): Seq[Service] = services.collect {
     case s if s.affinityGroups.contains(affinityGroup) => s
@@ -61,7 +58,7 @@ case class Services(services: Seq[Service]) {
 object Services {
 
   given f0: Format[Service.Identifier] = Json.format[Service.Identifier]
-  given f1: Format[Service.KnownFact] = Json.format[Service.KnownFact]
+  given f1: Format[Service.Verifier] = Json.format[Service.Verifier]
   given f2: Format[Service.Flags] = Json.format[Service.Flags]
   given f3: Format[Service] = Json.format[Service]
   given f4: Format[Services] = Json.format[Services]

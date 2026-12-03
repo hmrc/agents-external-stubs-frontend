@@ -312,7 +312,7 @@ class AgentsExternalStubsConnector @Inject() (appConfig: FrontendConfig, http: H
     http
       .get(requestUrl)
       .execute[Services]
-      .map(s => s.copy(s.services.sortBy(_.name)))
+      .map(s => s.copy(s.services.sortBy(_.serviceName)))
       .recover(handleNotFound)
   }
 

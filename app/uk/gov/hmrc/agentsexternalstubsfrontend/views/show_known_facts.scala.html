@@ -57,7 +57,7 @@
             SummaryListRow(key = Key(Text("Identifier Type")), value = Value(Text(service.getIdentifier(identifier.key).map(_.name).getOrElse(identifier.key)))),
             SummaryListRow(key = Key(Text("Identifier Value")), value = Value(Text(identifier.value))),
         )) ++ enrolmentInfo.verifiers.flatMap(verifier => Seq(
-            SummaryListRow(key = Key(Text("Verifier Type")), value = Value(Text(service.getKnownFact(verifier.key).map(_.name).getOrElse(verifier.key)))),
+            SummaryListRow(key = Key(Text("Verifier Type")), value = Value(Text(service.getVerifier(verifier.key).map(_.name).getOrElse(verifier.key)))),
             SummaryListRow(key = Key(Text("Verifier Value")), value = Value(Text(verifier.value))),
         )) ++ enrolmentInfo.user.map(user =>
             SummaryListRow(key = Key(Text("Principal User")), value = Value(HtmlContent(

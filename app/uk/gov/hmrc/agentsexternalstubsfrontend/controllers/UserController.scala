@@ -83,8 +83,8 @@ class UserController @Inject() (
                   servicesDefinitionsService.servicesDefinitions
                     .servicesFor(group.affinityGroup)
                     .collect {
-                      case s if s.flags.multipleEnrolment   => s.name
-                      case s if !user.isEnrolledFor(s.name) => s.name
+                      case s if s.enrolmentFlags.serviceAllowsMultipleEnrolment => s.serviceName
+                      case s if !user.isEnrolledFor(s.serviceName)              => s.serviceName
                     }
                 )
                 .getOrElse(Seq.empty),
@@ -125,8 +125,8 @@ class UserController @Inject() (
                         servicesDefinitionsService.servicesDefinitions
                           .servicesFor(group.affinityGroup)
                           .collect {
-                            case s if s.flags.multipleEnrolment   => s.name
-                            case s if !user.isEnrolledFor(s.name) => s.name
+                            case s if s.enrolmentFlags.serviceAllowsMultipleEnrolment => s.serviceName
+                            case s if !user.isEnrolledFor(s.serviceName)              => s.serviceName
                           }
                       )
                       .getOrElse(Seq.empty),
@@ -514,7 +514,7 @@ class UserController @Inject() (
                 showAllUsersView(
                   users = users,
                   groups = groups.groups.map(_.groupId),
-                  services = servicesDefinitionsService.servicesDefinitions.services.map(_.name),
+                  services = servicesDefinitionsService.servicesDefinitions.services.map(_.serviceName),
                   filtersForm = formWithErrors,
                   createANewUserForm = CreateANewUserForm.form,
                   context = pageContext(credentials)
@@ -533,7 +533,7 @@ class UserController @Inject() (
                 showAllUsersView(
                   users = users,
                   groups = groups.groups.map(_.groupId),
-                  services = servicesDefinitionsService.servicesDefinitions.services.map(_.name),
+                  services = servicesDefinitionsService.servicesDefinitions.services.map(_.serviceName),
                   filtersForm = boundForm,
                   createANewUserForm = CreateANewUserForm.form,
                   context = pageContext(credentials)
@@ -559,7 +559,7 @@ class UserController @Inject() (
                   showAllUsersView(
                     users = users,
                     groups = groups.groups.map(_.groupId),
-                    services = servicesDefinitionsService.servicesDefinitions.services.map(_.name),
+                    services = servicesDefinitionsService.servicesDefinitions.services.map(_.serviceName),
                     filtersForm = UserFiltersForm.form,
                     createANewUserForm = CreateANewUserForm.form,
                     context = pageContext(credentials)
