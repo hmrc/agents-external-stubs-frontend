@@ -27,7 +27,8 @@ case class Records(
   EmployerAuths: Option[Seq[JsObject]],
   PPTSubscriptionDisplayRecord: Option[Seq[JsObject]],
   CbcSubscriptionRecord: Option[Seq[JsObject]],
-  Pillar2Record: Option[Seq[JsObject]]
+  Pillar2Record: Option[Seq[JsObject]],
+  SttAgentRecord: Option[Seq[JsObject]]
 )
 
 object Records {
