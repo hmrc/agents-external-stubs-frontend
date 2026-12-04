@@ -197,6 +197,21 @@
         @recordRows(records.Pillar2Record, identity)
         </tbody>
     </table>
+
+    <table id="stt-subscription-records" style="margin: 1em 0;" class="govuk-table">
+        <caption id="tableSubHeader-cbc" class="govuk-table__caption govuk-table__caption--s">
+            <span>STT Records</span>
+            <a role="button" class="govuk-button"
+            href="/agents-external-stubs/records/add?type=stt-subscription&seed=@{
+                records.SttAgentRecord.map(o => (o.last \ "sttId").as[String]).getOrElse("XASTT1234567890")
+            }">
+                Create another
+            </a>
+        </caption>
+        <tbody class="govuk-table__body">
+        @recordRows(records.SttAgentRecord, identity)
+        </tbody>
+    </table>
 }
 
 @recordRows(records: Option[Seq[JsObject]], excerpt: JsValue => JsValue) = {
@@ -213,7 +228,7 @@
 
 @recordRow(json: JsValue, id: Option[String], excerpt: JsValue => JsValue) = {
     <tr class="govuk-table__row">
-        @if(showId.isDefined && id.contains(showId.get)) {
+        @if(showId.isDefined && showId.get.contains(id.get)) {
             <a name="e"></a>
             <a name="@id"></a>
             <td class="govuk-table__cell">
